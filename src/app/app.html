@@ -1,0 +1,363 @@
+<header>
+  <nav class="nav">
+    <div class="logo">🐾 We Will <span>Dog</span> You</div>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#reserva">Reserva</a></li>
+    </ul>
+    <a href="#reserva" class="btn">Reservar ahora</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>El cuidado que tu perro <em>se merece</em> 🐶</h1>
+    <p>Guardería, paseos, adiestramiento y mucho cariño. En <strong>We Will Dog You</strong> tratamos a tu peludo como parte de nuestra familia mientras tú estás fuera.</p>
+    <div class="hero-cta">
+      <a href="#reserva" class="btn">Reserva una plaza</a>
+      <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>+500</strong><span>perros felices</span></div>
+      <div><strong>10</strong><span>años de experiencia</span></div>
+      <div><strong>24/7</strong><span>supervisión</span></div>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src="img/hero.jpg" alt="Perro feliz cuidado en We Will Dog You" loading="eager">
+    <span class="hero-badge">🐾 ¡Nos encantan los perros!</span>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section" id="servicios">
+  <h2>Nuestros servicios</h2>
+  <p class="sub">Todo lo que tu mejor amigo necesita, bajo un mismo techo.</p>
+  <div class="cards">
+    @for (s of servicios; track s.titulo) {
+      <div class="card">
+        <div class="emoji">{{ s.emoji }}</div>
+        <h3>{{ s.titulo }}</h3>
+        <p>{{ s.descripcion }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="section" id="nosotros">
+  <h2>¿Por qué elegirnos?</h2>
+  <p class="sub">Más de 10 años cuidando perros con amor y profesionalidad.</p>
+  <div class="cards">
+    @for (v of ventajas; track v.titulo) {
+      <div class="card">
+        <div class="emoji">{{ v.emoji }}</div>
+        <h3>{{ v.titulo }}</h3>
+        <p>{{ v.descripcion }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="section" id="galeria">
+  <h2>Nuestros amigos peludos</h2>
+  <p class="sub">Algunos de los perros que ya forman parte de la familia We Will Dog You.</p>
+  <div class="gallery">
+    @for (foto of galeria; track foto.src) {
+      <figure class="gallery-item">
+        <img [src]="foto.src" [alt]="foto.alt" loading="lazy">
+      </figure>
+    }
+  </div>
+</section>
+
+<!-- RESERVA / FORMULARIO -->
+<section class="section form-wrap" id="reserva">
+  <h2>Formulario de reserva</h2>
+  <p class="sub">Cuéntanos todo sobre tu perro para ofrecerle el mejor cuidado.</p>
+
+  <form #dogForm="ngForm" (ngSubmit)="onSubmit(dogForm)" novalidate>
+    @if (enviado()) {
+      <div class="success" id="successMsg">
+        ✅ ¡Gracias! Hemos recibido los datos de tu perro. Nos pondremos en contacto contigo muy pronto. 🐾
+      </div>
+    }
+
+    <!-- Datos del dueño -->
+    <fieldset>
+      <legend>👤 Datos del dueño</legend>
+      <div class="grid-2">
+        <div class="field">
+          <label>Nombre completo <span class="req">*</span></label>
+          <input type="text" name="ownerName" [(ngModel)]="reserva.ownerName" required placeholder="Ej. Ana García">
+        </div>
+        <div class="field">
+          <label>Teléfono <span class="req">*</span></label>
+          <input type="tel" name="ownerPhone" [(ngModel)]="reserva.ownerPhone" required placeholder="Ej. 612 345 678">
+        </div>
+        <div class="field">
+          <label>Correo electrónico <span class="req">*</span></label>
+          <input type="email" name="ownerEmail" [(ngModel)]="reserva.ownerEmail" required email placeholder="tu@email.com">
+        </div>
+        <div class="field">
+          <label>Dirección</label>
+          <input type="text" name="ownerAddress" [(ngModel)]="reserva.ownerAddress" placeholder="Calle, número, ciudad">
+        </div>
+      </div>
+      <div class="field full">
+        <label>Contacto de emergencia (nombre y teléfono)</label>
+        <input type="text" name="emergencyContact" [(ngModel)]="reserva.emergencyContact" placeholder="Ej. Luis García — 600 111 222">
+      </div>
+    </fieldset>
+
+    <!-- Datos del perro -->
+    <fieldset>
+      <legend>🐕 Datos del perro</legend>
+      <div class="grid-2">
+        <div class="field">
+          <label>Nombre del perro <span class="req">*</span></label>
+          <input type="text" name="dogName" [(ngModel)]="reserva.dogName" required placeholder="Ej. Toby">
+        </div>
+        <div class="field">
+          <label>Raza</label>
+          <input type="text" name="dogBreed" [(ngModel)]="reserva.dogBreed" placeholder="Ej. Labrador / Mestizo">
+        </div>
+        <div class="field">
+          <label>Edad <span class="req">*</span></label>
+          <input type="text" name="dogAge" [(ngModel)]="reserva.dogAge" required placeholder="Ej. 3 años">
+        </div>
+        <div class="field">
+          <label>Peso aproximado (kg)</label>
+          <input type="number" name="dogWeight" [(ngModel)]="reserva.dogWeight" min="0" step="0.1" placeholder="Ej. 18">
+        </div>
+        <div class="field">
+          <label>Sexo</label>
+          <div class="radio-group">
+            <label><input type="radio" name="dogSex" value="Macho" [(ngModel)]="reserva.dogSex"> Macho</label>
+            <label><input type="radio" name="dogSex" value="Hembra" [(ngModel)]="reserva.dogSex"> Hembra</label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Tamaño</label>
+          <select name="dogSize" [(ngModel)]="reserva.dogSize">
+            <option value="">Selecciona…</option>
+            <option>Pequeño (hasta 10 kg)</option>
+            <option>Mediano (10–25 kg)</option>
+            <option>Grande (25–45 kg)</option>
+            <option>Gigante (más de 45 kg)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>¿Está esterilizado/castrado?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="dogNeutered" value="Sí" [(ngModel)]="reserva.dogNeutered"> Sí</label>
+            <label><input type="radio" name="dogNeutered" value="No" [(ngModel)]="reserva.dogNeutered"> No</label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Número de microchip</label>
+          <input type="text" name="dogChip" [(ngModel)]="reserva.dogChip" placeholder="15 dígitos (opcional)">
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Salud -->
+    <fieldset>
+      <legend>🩺 Salud y cuidados</legend>
+      <div class="field full">
+        <label>¿La cartilla de vacunación está al día? <span class="req">*</span></label>
+        <div class="radio-group">
+          <label><input type="radio" name="vaccines" value="Sí" [(ngModel)]="reserva.vaccines" required> Sí</label>
+          <label><input type="radio" name="vaccines" value="No" [(ngModel)]="reserva.vaccines"> No</label>
+          <label><input type="radio" name="vaccines" value="No lo sé" [(ngModel)]="reserva.vaccines"> No lo sé</label>
+        </div>
+        <span class="hint">Es obligatorio presentar la cartilla al dejar al perro.</span>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Desparasitación al día</label>
+          <div class="radio-group">
+            <label><input type="radio" name="deworming" value="Sí" [(ngModel)]="reserva.deworming"> Sí</label>
+            <label><input type="radio" name="deworming" value="No" [(ngModel)]="reserva.deworming"> No</label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Clínica veterinaria habitual</label>
+          <input type="text" name="vetClinic" [(ngModel)]="reserva.vetClinic" placeholder="Nombre y teléfono">
+        </div>
+      </div>
+      <div class="field full">
+        <label>Alergias o intolerancias</label>
+        <textarea name="allergies" [(ngModel)]="reserva.allergies" placeholder="Alimentos, medicamentos, materiales… (deja en blanco si no tiene)"></textarea>
+      </div>
+      <div class="field full">
+        <label>Enfermedades o condiciones médicas</label>
+        <textarea name="conditions" [(ngModel)]="reserva.conditions" placeholder="Ej. epilepsia, problemas de cadera, cardíacos…"></textarea>
+      </div>
+      <div class="field full">
+        <label>Medicación actual (nombre, dosis y horario)</label>
+        <textarea name="medication" [(ngModel)]="reserva.medication" placeholder="Ej. Apoquel 16 mg — 1 comprimido cada mañana"></textarea>
+      </div>
+    </fieldset>
+
+    <!-- Alimentación -->
+    <fieldset>
+      <legend>🍖 Alimentación</legend>
+      <div class="grid-2">
+        <div class="field">
+          <label>Tipo de comida</label>
+          <select name="foodType" [(ngModel)]="reserva.foodType">
+            <option value="">Selecciona…</option>
+            <option>Pienso seco</option>
+            <option>Comida húmeda</option>
+            <option>Dieta BARF / natural</option>
+            <option>Mixta</option>
+            <option>Otra</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Número de tomas al día</label>
+          <input type="number" name="foodTimes" [(ngModel)]="reserva.foodTimes" min="1" max="6" placeholder="Ej. 2">
+        </div>
+      </div>
+      <div class="field full">
+        <label>Marca / cantidad y horarios de comida</label>
+        <textarea name="foodDetails" [(ngModel)]="reserva.foodDetails" placeholder="Ej. 200 g de pienso Acana a las 8:00 y a las 20:00"></textarea>
+      </div>
+      <div class="field full">
+        <label>¿Traeréis vosotros la comida?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="bringFood" value="Sí" [(ngModel)]="reserva.bringFood"> Sí, la traemos nosotros</label>
+          <label><input type="radio" name="bringFood" value="No" [(ngModel)]="reserva.bringFood"> No, la proporcionáis vosotros</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Comportamiento -->
+    <fieldset>
+      <legend>🐾 Comportamiento y carácter</legend>
+      <div class="field full">
+        <label>¿Cómo se lleva con otros perros?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="withDogs" value="Muy bien" [(ngModel)]="reserva.withDogs"> Muy bien</label>
+          <label><input type="radio" name="withDogs" value="Regular" [(ngModel)]="reserva.withDogs"> Regular / con cuidado</label>
+          <label><input type="radio" name="withDogs" value="Mal" [(ngModel)]="reserva.withDogs"> Mal / prefiere estar solo</label>
+        </div>
+      </div>
+      <div class="field full">
+        <label>¿Cómo se lleva con las personas y niños?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="withPeople" value="Muy sociable" [(ngModel)]="reserva.withPeople"> Muy sociable</label>
+          <label><input type="radio" name="withPeople" value="Tímido" [(ngModel)]="reserva.withPeople"> Tímido</label>
+          <label><input type="radio" name="withPeople" value="Receloso" [(ngModel)]="reserva.withPeople"> Receloso / desconfiado</label>
+        </div>
+      </div>
+      <div class="field full">
+        <label>Marca lo que corresponda</label>
+        <div class="check-group">
+          @for (c of caracteristicas; track c) {
+            <label>
+              <input type="checkbox" [name]="'trait-' + c"
+                     [checked]="reserva.traits.includes(c)"
+                     (change)="toggleTrait(c, $any($event.target).checked)"> {{ c }}
+            </label>
+          }
+        </div>
+      </div>
+      <div class="field full">
+        <label>¿Ha mostrado alguna vez agresividad o ha mordido?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="aggression" value="Nunca" [(ngModel)]="reserva.aggression"> Nunca</label>
+          <label><input type="radio" name="aggression" value="Alguna vez" [(ngModel)]="reserva.aggression"> Alguna vez</label>
+          <label><input type="radio" name="aggression" value="Sí, con frecuencia" [(ngModel)]="reserva.aggression"> Sí, con frecuencia</label>
+        </div>
+      </div>
+      <div class="field full">
+        <label>Nivel de energía</label>
+        <select name="energy" [(ngModel)]="reserva.energy">
+          <option value="">Selecciona…</option>
+          <option>Tranquilo</option>
+          <option>Moderado</option>
+          <option>Muy activo</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label>Comandos que conoce y rutinas importantes</label>
+        <textarea name="commands" [(ngModel)]="reserva.commands" placeholder="Ej. sabe 'sit' y 'quieto'; necesita salir a pasear justo después de comer…"></textarea>
+      </div>
+    </fieldset>
+
+    <!-- Estancia -->
+    <fieldset>
+      <legend>📅 Detalles de la estancia</legend>
+      <div class="grid-2">
+        <div class="field">
+          <label>Servicio deseado <span class="req">*</span></label>
+          <select name="service" [(ngModel)]="reserva.service" required>
+            <option value="">Selecciona…</option>
+            <option>Guardería de día</option>
+            <option>Alojamiento nocturno</option>
+            <option>Paseos diarios</option>
+            <option>Adiestramiento</option>
+            <option>Peluquería canina</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Nº de perros a dejar</label>
+          <input type="number" name="dogCount" [(ngModel)]="reserva.dogCount" min="1">
+        </div>
+        <div class="field">
+          <label>Fecha de entrada <span class="req">*</span></label>
+          <input type="date" name="startDate" [(ngModel)]="reserva.startDate" required>
+        </div>
+        <div class="field">
+          <label>Fecha de salida</label>
+          <input type="date" name="endDate" [(ngModel)]="reserva.endDate">
+        </div>
+      </div>
+      <div class="field full">
+        <label>Objetos que trae el perro (cama, juguetes, correa…)</label>
+        <textarea name="belongings" [(ngModel)]="reserva.belongings" placeholder="Ej. su manta favorita, un peluche y la correa roja"></textarea>
+      </div>
+      <div class="field full">
+        <label>¿Cómo nos conociste?</label>
+        <select name="referral" [(ngModel)]="reserva.referral">
+          <option value="">Selecciona…</option>
+          <option>Recomendación de un amigo</option>
+          <option>Redes sociales</option>
+          <option>Búsqueda en Google</option>
+          <option>Veterinario</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label>Comentarios adicionales</label>
+        <textarea name="notes" [(ngModel)]="reserva.notes" placeholder="Cualquier cosa más que debamos saber sobre tu peludo 🐶"></textarea>
+      </div>
+      <div class="field full">
+        <label class="check-group" style="font-weight:500;">
+          <input type="checkbox" name="consent" [(ngModel)]="reserva.consent" required>
+          Autorizo el cuidado de mi perro y acepto la política de privacidad. <span class="req">*</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="submit-row">
+      <button type="submit" class="btn">Enviar reserva 🐾</button>
+      @if (dogForm.submitted && !dogForm.valid) {
+        <p class="error-msg">Por favor, revisa los campos obligatorios (*).</p>
+      }
+    </div>
+  </form>
+</section>
+
+<footer>
+  <div class="logo">🐾 We Will Dog You</div>
+  <p>📍 Calle del Parque 12, Madrid · 📞 912 345 678 · ✉️ <a href="mailto:hola&#64;wewilldogyou.es">hola&#64;wewilldogyou.es</a></p>
+  <p>Horario: Lunes a Sábado de 8:00 a 20:00</p>
+  <p class="small">© 2026 We Will Dog You. Todos los derechos reservados. Hecho con ❤️ para los perros.</p>
+</footer>
